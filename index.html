@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8f3ec" />
+  <meta name="description" content="LocalLoop — discover nearby cafés, events, study spots, and hidden gems." />
+  <title>LocalLoop — Soft UI Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="app-shell" aria-label="LocalLoop application prototype">
+    <section class="phone-frame">
+      <div class="status-bar" aria-hidden="true">
+        <span>9:41</span>
+        <div class="status-icons">
+          <span class="signal">▮▮▮</span>
+          <span>◉</span>
+          <span class="battery">▰</span>
+        </div>
+      </div>
+
+      <div id="app" class="app-viewport">
+        <!-- Landing -->
+        <section class="screen active" data-screen="landing" aria-label="Welcome">
+          <div class="landing-content">
+            <div class="brand-mark brand-mark-large" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="brand-name">LocalLoop</div>
+            <h1>Discover the best places and events near you.</h1>
+            <p>Fresh cafés, local favorites, quiet corners, and spontaneous plans — all around you.</p>
+
+            <div class="mini-map-art" aria-hidden="true">
+              <div class="road road-a"></div>
+              <div class="road road-b"></div>
+              <div class="road road-c"></div>
+              <div class="city-block block-a"></div>
+              <div class="city-block block-b"></div>
+              <div class="city-block block-c"></div>
+              <div class="hero-pin"><span></span></div>
+            </div>
+
+            <div class="landing-actions">
+              <button class="button button-primary button-full" data-action="get-started">Get started</button>
+              <button class="button button-soft button-full" data-action="login">Log in</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Explore -->
+        <section class="screen has-bottom-nav" data-screen="explore" aria-label="Explore">
+          <header class="page-header">
+            <div>
+              <span class="eyebrow">Good afternoon</span>
+              <h2>Explore</h2>
+              <button class="location-button" data-action="open-location">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.15 6-11a6 6 0 1 0-12 0c0 5.85 6 11 6 11Zm0-8.25A2.75 2.75 0 1 1 12 7.25a2.75 2.75 0 0 1 0 5.5Z"/></svg>
+                <span class="location-name">Sto. Niño, Marikina</span>
+                <span>⌄</span>
+              </button>
+            </div>
+            <button class="icon-button" aria-label="Notifications" data-action="notify">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+              <span class="notification-dot"></span>
+            </button>
+          </header>
+
+          <div class="content-scroll">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+              <input id="searchInput" type="search" placeholder="Search places, events, categories" autocomplete="off" />
+              <button class="search-filter" type="button" aria-label="Open filters" data-action="toggle-filters">
+                <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M14 5v4M4 17h2M10 17h10M8 15v4M4 12h4M12 12h8M10 10v4"/></svg>
+              </button>
+            </label>
+
+            <div class="filter-panel" id="filterPanel" hidden>
+              <div class="filter-row">
+                <span>Distance</span>
+                <select id="distanceFilter" aria-label="Distance">
+                  <option value="all">Any distance</option>
+                  <option value="1">Within 1 km</option>
+                  <option value="3">Within 3 km</option>
+                </select>
+              </div>
+              <div class="filter-row">
+                <span>Open now</span>
+                <button class="switch" type="button" role="switch" aria-checked="false" data-action="toggle-open"><span></span></button>
+              </div>
+            </div>
+
+            <div class="category-row" id="categoryRow" aria-label="Categories">
+              <button class="category active" data-category="all"><span>✦</span>For you</button>
+              <button class="category" data-category="cafe"><span>☕</span>Cafés</button>
+              <button class="category" data-category="event"><span>◫</span>Events</button>
+              <button class="category" data-category="food"><span>⌁</span>Food</button>
+              <button class="category" data-category="study"><span>⌂</span>Study</button>
+            </div>
+
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">Popular around you</span>
+                <h3>Trending nearby</h3>
+              </div>
+              <button class="text-button" data-action="show-all">See all</button>
+            </div>
+
+            <div class="featured-card place-trigger" data-place-id="bastion" data-category-card="cafe" data-distance="0.4" data-open="true">
+              <img src="assets/cafe-bastion.svg" alt="Warm, softly lit café interior" />
+              <div class="featured-overlay"></div>
+              <div class="featured-content">
+                <span class="card-pill">Open now</span>
+                <h3>Bastion Café</h3>
+                <p>Calumpang · 0.4 km</p>
+                <div class="rating">★ 4.8 <span>· Coffee & brunch</span></div>
+              </div>
+              <button class="floating-bookmark bookmark-button" aria-label="Save Bastion Café" data-bookmark="bastion">
+                <svg viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-3.8L6 21V4.5Z"/></svg>
+              </button>
+            </div>
+
+            <div class="section-heading compact">
+              <div>
+                <span class="eyebrow">Curated for today</span>
+                <h3>Popular picks</h3>
+              </div>
+            </div>
+
+            <div class="place-list" id="placeList"></div>
+
+            <div class="section-heading compact">
+              <div>
+                <span class="eyebrow">Things to do</span>
+                <h3>Upcoming events</h3>
+              </div>
+              <button class="text-button" data-action="events-only">See all</button>
+            </div>
+
+            <article class="event-card place-trigger" data-place-id="indie" data-category-card="event" data-distance="1.2" data-open="true">
+              <div class="event-date"><strong>28</strong><span>JUN</span></div>
+              <img src="assets/event-night.svg" alt="Live indie music event" />
+              <div class="event-copy">
+                <span class="card-pill subtle">Live music</span>
+                <h4>Indie Night at Lamp Quarter</h4>
+                <p>Saturday · 7:00 PM</p>
+              </div>
+              <button class="small-heart bookmark-button" aria-label="Save Indie Night" data-bookmark="indie">♡</button>
+            </article>
+
+            <div class="end-space"></div>
+          </div>
+        </section>
+
+        <!-- Map -->
+        <section class="screen has-bottom-nav" data-screen="map" aria-label="Map">
+          <div class="map-screen">
+            <div class="map-toolbar">
+              <button class="icon-button elevated" aria-label="Back to explore" data-nav="explore">
+                <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <div class="map-search">Search this area</div>
+              <button class="icon-button elevated" aria-label="Center map" data-action="center-map">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+              </button>
+            </div>
+
+            <div class="map-canvas" aria-label="Illustrated interactive map">
+              <div class="map-grid"></div>
+              <div class="map-road horizontal road-1"></div>
+              <div class="map-road horizontal road-2"></div>
+              <div class="map-road vertical road-3"></div>
+              <div class="map-road diagonal road-4"></div>
+              <button class="map-pin cafe-pin pin-1 active" data-map-place="bastion" aria-label="Bastion Café"><span>☕</span></button>
+              <button class="map-pin food-pin pin-2" data-map-place="nori" aria-label="Nori House"><span>⌁</span></button>
+              <button class="map-pin study-pin pin-3" data-map-place="quiet" aria-label="Quiet Corner"><span>⌂</span></button>
+              <button class="map-pin event-pin pin-4" data-map-place="indie" aria-label="Indie Night"><span>◫</span></button>
+              <div class="user-location"><span></span></div>
+            </div>
+
+            <div class="map-result-card" id="mapResultCard"></div>
+          </div>
+        </section>
+
+        <!-- Place Details -->
+        <section class="screen" data-screen="place" aria-label="Place details">
+          <div class="detail-screen" id="placeDetail"></div>
+        </section>
+
+        <!-- Itinerary -->
+        <section class="screen has-bottom-nav" data-screen="itinerary" aria-label="AI itinerary">
+          <header class="page-header simple">
+            <div>
+              <span class="eyebrow">Made for your day</span>
+              <h2>Plan something lovely</h2>
+            </div>
+            <button class="icon-button" aria-label="Itinerary history" data-action="history">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>
+            </button>
+          </header>
+
+          <div class="content-scroll itinerary-scroll">
+            <div class="planner-hero">
+              <div class="planner-orb">✦</div>
+              <div>
+                <h3>Tell LocalLoop your vibe.</h3>
+                <p>Choose a mood, budget, and available time. We’ll assemble a nearby route.</p>
+              </div>
+            </div>
+
+            <form id="itineraryForm" class="planner-form">
+              <fieldset>
+                <legend>Mood</legend>
+                <div class="option-grid" data-option-group="mood">
+                  <button type="button" class="option-chip selected" data-value="Relaxed">Relaxed</button>
+                  <button type="button" class="option-chip" data-value="Social">Social</button>
+                  <button type="button" class="option-chip" data-value="Productive">Productive</button>
+                  <button type="button" class="option-chip" data-value="Adventurous">Adventurous</button>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Budget</legend>
+                <div class="option-grid three" data-option-group="budget">
+                  <button type="button" class="option-chip" data-value="₱">₱</button>
+                  <button type="button" class="option-chip selected" data-value="₱₱">₱₱</button>
+                  <button type="button" class="option-chip" data-value="₱₱₱">₱₱₱</button>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Available time</legend>
+                <div class="option-grid three" data-option-group="time">
+                  <button type="button" class="option-chip" data-value="1–2 hours">1–2h</button>
+                  <button type="button" class="option-chip selected" data-value="3–4 hours">3–4h</button>
+                  <button type="button" class="option-chip" data-value="Half day">Half day</button>
+                </div>
+              </fieldset>
+
+              <button class="button button-primary button-full generate-button" type="submit">
+                <span>Generate my plan</span>
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </form>
+
+            <div class="generated-plan" id="generatedPlan" hidden></div>
+            <div class="end-space"></div>
+          </div>
+        </section>
+
+        <!-- Saved -->
+        <section class="screen has-bottom-nav" data-screen="saved" aria-label="Saved places">
+          <header class="page-header simple">
+            <div>
+              <span class="eyebrow">Your personal list</span>
+              <h2>Saved</h2>
+            </div>
+          </header>
+          <div class="content-scroll">
+            <div id="savedList" class="saved-list"></div>
+            <div class="empty-state" id="savedEmpty" hidden>
+              <div class="empty-icon">♡</div>
+              <h3>No saved places yet</h3>
+              <p>Tap the bookmark on a place or event to keep it here.</p>
+              <button class="button button-soft" data-nav="explore">Browse nearby</button>
+            </div>
+            <div class="end-space"></div>
+          </div>
+        </section>
+
+        <!-- Profile -->
+        <section class="screen has-bottom-nav" data-screen="profile" aria-label="Profile">
+          <header class="page-header simple">
+            <div>
+              <span class="eyebrow">Your LocalLoop</span>
+              <h2>Profile</h2>
+            </div>
+            <button class="icon-button" aria-label="Settings" data-action="settings">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1v.1h-4v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1-.4h-.1v-4H3a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1v-.1h4V3a1.7 1.7 0 0 0 1.1 1.6 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.12.37.33.7.6 1 .28.27.63.41 1 .4h.1v4H21a1.7 1.7 0 0 0-1.6 1.1Z"/></svg>
+            </button>
+          </header>
+          <div class="content-scroll profile-scroll">
+            <div class="profile-card">
+              <div class="avatar">TI</div>
+              <div>
+                <h3>Local Explorer</h3>
+                <p>Marikina City · Joined June 2026</p>
+              </div>
+              <button class="text-button" data-action="edit-profile">Edit</button>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card"><strong>12</strong><span>Places visited</span></div>
+              <div class="stat-card"><strong id="savedCount">0</strong><span>Saved</span></div>
+              <div class="stat-card"><strong>3</strong><span>Plans made</span></div>
+            </div>
+
+            <div class="menu-card">
+              <button data-action="preferences"><span class="menu-icon">✦</span><span><strong>Discovery preferences</strong><small>Food, cafés, events, and more</small></span><b>›</b></button>
+              <button data-action="history"><span class="menu-icon">↺</span><span><strong>Activity</strong><small>Your visits and generated plans</small></span><b>›</b></button>
+              <button data-action="notifications"><span class="menu-icon">◌</span><span><strong>Notifications</strong><small>Nearby events and weekly picks</small></span><b>›</b></button>
+              <button data-action="help"><span class="menu-icon">?</span><span><strong>Help & feedback</strong><small>Tell us how LocalLoop can improve</small></span><b>›</b></button>
+            </div>
+            <div class="end-space"></div>
+          </div>
+        </section>
+      </div>
+
+      <nav class="bottom-nav" id="bottomNav" aria-label="Primary navigation" hidden>
+        <button class="active" data-nav="explore" aria-label="Explore">
+          <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3v-9.5Z"/></svg><span>Explore</span>
+        </button>
+        <button data-nav="map" aria-label="Map">
+          <svg viewBox="0 0 24 24"><path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3-6-3Z"/><path d="M9 3v15M15 6v15"/></svg><span>Map</span>
+        </button>
+        <button class="nav-main" data-nav="itinerary" aria-label="Plan">
+          <span class="nav-main-icon">✦</span><span>Plan</span>
+        </button>
+        <button data-nav="saved" aria-label="Saved">
+          <svg viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-3.8L6 21V4.5Z"/></svg><span>Saved</span>
+        </button>
+        <button data-nav="profile" aria-label="Profile">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span>
+        </button>
+      </nav>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="modal-backdrop" id="modalBackdrop" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+          <div class="sheet-handle"></div>
+          <h3 id="sheetTitle">Choose your area</h3>
+          <button class="sheet-option selected" data-location="Sto. Niño, Marikina"><span>Current location</span><strong>Sto. Niño, Marikina</strong></button>
+          <button class="sheet-option" data-location="Katipunan, Quezon City"><span>Popular nearby</span><strong>Katipunan, Quezon City</strong></button>
+          <button class="sheet-option" data-location="BGC, Taguig"><span>Explore another area</span><strong>BGC, Taguig</strong></button>
+          <button class="button button-soft button-full" data-action="close-modal">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="prototype-notes">
+      <div class="notes-brand">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <strong>LocalLoop</strong>
+      </div>
+      <span class="prototype-label">Interactive frontend prototype</span>
+      <h2>Warm, tactile discovery without the generic “AI app” look.</h2>
+      <p>This build uses an Apple-inspired Soft UI system: ivory layers, warm stone neutrals, espresso typography, subtle depth, and restrained terracotta accents.</p>
+      <div class="notes-list">
+        <div><span>01</span><p><strong>Dependency-free</strong><br />Plain HTML, CSS, and JavaScript.</p></div>
+        <div><span>02</span><p><strong>Responsive</strong><br />Full-screen on mobile, device preview on desktop.</p></div>
+        <div><span>03</span><p><strong>Reusable</strong><br />Data-driven cards and isolated screen logic.</p></div>
+      </div>
+      <div class="palette" aria-label="Color palette">
+        <span style="--swatch:#f8f3ec"></span>
+        <span style="--swatch:#eadfce"></span>
+        <span style="--swatch:#c78d5f"></span>
+        <span style="--swatch:#232320"></span>
+      </div>
+      <p class="keyboard-tip">Tip: click around the prototype. Bookmarks and generated plans persist during the session.</p>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
